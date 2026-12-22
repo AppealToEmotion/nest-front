@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import type { UserDetail } from '#/api/core/user';
+import type { UserDetail } from '#/api/core/nest-user';
 
 import { onMounted, ref } from 'vue';
 
 import { ElTable, ElTableColumn } from 'element-plus';
 
-import { getAllUsersApi } from '#/api/core/user';
+import { getAllUsersApi } from '#/api/core/nest-user';
 
 const tableData = ref<UserDetail[]>([]);
 
 onMounted(async () => {
-  const users = await getAllUsersApi();
-  tableData.value = users;
+  const result = await getAllUsersApi();
+  tableData.value = result;
 });
 </script>
 
