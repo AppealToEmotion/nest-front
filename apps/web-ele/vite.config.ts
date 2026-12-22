@@ -20,6 +20,13 @@ export default defineConfig(async () => {
             target: 'http://localhost:5320/api',
             ws: true,
           },
+          '/nest': {
+            changeOrigin: true,
+            rewrite: (path) => path.replace(/^\/nest/, ''),
+            // mock代理目标地址
+            target: 'http://localhost:3332/nest',
+            ws: true,
+          },
         },
       },
     },

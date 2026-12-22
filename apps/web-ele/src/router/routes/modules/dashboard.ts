@@ -31,6 +31,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.dashboard.workspace'),
         },
       },
+      {
+        name: 'UserManage',
+        path: 'user-manage',
+        component: () => import('#/views/dashboard/user-manage/index.vue'),
+        meta: {
+          icon: 'carbon:user',
+          title: $t('page.dashboard.usermanage'),
+        },
+      },
     ],
   },
 ];
