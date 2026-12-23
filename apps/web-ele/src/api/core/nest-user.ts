@@ -9,6 +9,13 @@ export interface UserDetail {
   updatedAt: Date;
 }
 
+export interface UserListResult {
+  list: UserDetail[];
+  total: number;
+  page: number;
+  size: number;
+}
+
 /**
  * 保存用户
  * @param user
@@ -23,7 +30,7 @@ export async function saveUserApi(user: UserDetail) {
  * @param user 用户信息
  * @returns
  */
-export async function updateUserApi(id: number, user: UserDetail) {
+export async function updateUserApi(id: number, user: Partial<UserDetail>) {
   return nestRequestClient.post(`/user/${id}`, user);
 }
 
@@ -32,7 +39,7 @@ export async function updateUserApi(id: number, user: UserDetail) {
  * @returns
  */
 export async function getAllUsersApi() {
-  return nestRequestClient.get<UserDetail[]>('/user');
+  return nestRequestClient.get<UserListResult>('/user');
 }
 /**
  * 根据ID获取用户
