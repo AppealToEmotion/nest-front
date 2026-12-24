@@ -40,6 +40,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.dashboard.usermanage'),
         },
       },
+      {
+        name: 'ContactManage',
+        path: 'contact-manage',
+        component: () => import('#/views/dashboard/contact-manage/index.vue'),
+        meta: {
+          icon: 'carbon:user',
+          title: $t('page.dashboard.contactmanage'),
+        },
+      },
     ],
   },
 ];
